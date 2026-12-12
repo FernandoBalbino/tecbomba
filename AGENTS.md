@@ -28,6 +28,9 @@ Chromebook (1366×768). Textos em português com acentos. Jogo original: mecâni
   Pixel ratio ≤ 1,5 e pausa com a aba escondida (Chromebook).
 - `Avatar.tsx`: robôs em SVG (10 cores × 4 cabeças, olhos, boca e acessório). `som.ts`: sons sintetizados (Web Audio), sem arquivos.
 - `estilo.css`: tema escuro com vidro e neon. Animações só com transform/opacity; `prefers-reduced-motion` desliga.
+- `Slides.tsx` (`/slide`): apresentação das regras para a TV (→/espaço avança, ← volta, F tela cheia). Usa a `Arena` com jogadas
+  simuladas e as palavras de `slidesDados.ts`, que `tests/slides.test.ts` confere no banco. O build copia `index.html` para `slide/`
+  (Pages não tem fallback de SPA). `node scripts/slides.ts` tira print de cada slide e acusa o que passar da tela.
 
 ## Verificação
 `npm run check && npm test && npm run build`, depois `npm run e2e` com servidor (`npm run dev:server`) e Vite (`npm run dev:web`)

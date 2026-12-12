@@ -306,7 +306,8 @@ input { user-select: text; }
 .final-destaques span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mut); font-weight: 700; }
 .final-destaques b { font: 700 20px var(--display); color: var(--ouro); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .final-destaques small { color: var(--mut); }
-.final-lista { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; text-align: left; }
+/* duas colunas: com 8 colocados a lista cabe em 1366×768 sem rolar */
+.final-lista { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; }
 .final-lista li { display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.045); }
 .final-lista li.eu { outline: 2px solid var(--ciano); }
 .final-lista .pos { width: 32px; font: 700 18px var(--display); color: var(--mut); }
@@ -323,3 +324,111 @@ input { user-select: text; }
   .topo { height: auto; flex-wrap: wrap; padding: 8px 12px; }
   .ajustes { flex-wrap: wrap; gap: 8px; }
 }
+
+/* ---------- slides (/slide): tamanhos em vmin para caber de 1366×768 a 1920×1080 ---------- */
+.sl { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+.sl-slide { position: absolute; inset: 0; animation: sl-entra 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+@keyframes sl-entra { from { opacity: 0; transform: translateY(2.5vmin) scale(0.985); } }
+.sl-fundo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; padding: 3vmin 3vw 9vmin;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 46px 46px,
+    radial-gradient(ellipse at 50% 45%, #18245a 0%, #0c1230 45%, #060914 100%);
+}
+.sl-titulo {
+  margin: 0; text-align: center; font: 800 clamp(30px, 7vmin, 84px) / 1.05 var(--display); letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 30%, #c9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* exemplos: letras da vez em destaque dentro de cada palavra */
+.sl-exemplo { display: flex; flex-direction: column; align-items: center; gap: 3vmin; }
+.sl-silaba { font-size: clamp(40px, 10vmin, 120px); padding: 0.02em 0.55em; border-radius: 0.25em; }
+.sl-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6vmin 2vmin; width: min(94vw, 175vmin); }
+.sl-palavra {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.4em; padding: 1.2vmin 2vmin;
+  border-radius: 2vmin; background: var(--vidro); border: 1px solid var(--linha); white-space: nowrap;
+  font: 700 clamp(19px, 4.6vmin, 56px) / 1.2 var(--display);
+  animation: sl-surge 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes sl-surge { from { opacity: 0; transform: translateY(1.5vmin) scale(0.85); } }
+.sl-palavra mark, .sl-cartao mark {
+  color: var(--ouro); background: rgba(255, 204, 77, 0.14); border-radius: 0.16em; padding: 0 0.05em;
+  box-shadow: 0 0 0 0.06em rgba(255, 204, 77, 0.45), 0 0 0.6em rgba(255, 204, 77, 0.45); text-shadow: 0 0 0.4em rgba(255, 204, 77, 0.7);
+}
+.sl-ok, .sl-x { font-style: normal; font-size: 0.7em; }
+.sl-ok { color: var(--verde); }
+.sl-x { color: var(--verm); }
+.sl-grade-nao { display: flex; flex-wrap: wrap; justify-content: center; }
+.sl-nao { width: 28%; border-color: rgba(255, 77, 109, 0.55); background: rgba(60, 10, 25, 0.6); }
+.sl-nao small { flex-basis: 100%; text-align: center; font: 700 clamp(12px, 2.3vmin, 26px) 'Inter Variable', sans-serif; color: #ff8da1; }
+
+/* pares: como está no banco → como o aluno pode digitar */
+.sl-pares { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2vmin 5vmin; }
+.sl-duas { grid-template-columns: 1fr 1fr; width: min(94vw, 175vmin); }
+.sl-par {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 2.4vmin;
+  animation: sl-surge 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i) * 140ms + 150ms);
+}
+.sl-cartao {
+  display: flex; align-items: center; justify-content: center; gap: 0.35em; padding: 1.3vmin 2.6vmin; border-radius: 2vmin; white-space: nowrap;
+  background: var(--vidro); border: 1px solid var(--linha); font: 700 clamp(20px, 5vmin, 60px) / 1.2 var(--display);
+}
+.sl-cartao-ok { border-color: rgba(46, 229, 157, 0.55); box-shadow: 0 0 3vmin rgba(46, 229, 157, 0.15); }
+.sl-sinal { font: 800 clamp(24px, 6vmin, 72px) var(--display); color: var(--ciano); }
+.sl-dif { color: #ff7ad9; text-shadow: 0 0 0.4em rgba(255, 122, 217, 0.75); }
+.sl-espaco { display: inline-block; width: 0.45em; border-bottom: 0.12em solid #ff7ad9; margin: 0 0.04em; }
+
+/* como entrar: TV → Chromebook */
+.sl-entrar { display: flex; align-items: center; justify-content: center; gap: 5vmin; }
+.sl-tv, .sl-note { display: flex; flex-direction: column; align-items: center; }
+.sl-tv-tela {
+  width: 62vmin; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6vmin;
+  border: 1.3vmin solid #1b2040; border-radius: 1.8vmin; background: radial-gradient(ellipse at 50% 40%, #1f2c6a, #070a18 75%);
+  box-shadow: 0 3vmin 8vmin rgba(0, 0, 0, 0.5), 0 0 7vmin rgba(124, 92, 255, 0.25);
+}
+.sl-tv .cs-rotulo { font-size: 1.7vmin; }
+.sl-url { font: 600 2.4vmin var(--display); color: var(--ciano); }
+.sl-codigo {
+  font: 800 11vmin / 1 var(--display); letter-spacing: 0.14em; padding-left: 0.14em;
+  background: linear-gradient(135deg, #fff, #c9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sl-tv-pe { width: 16vmin; height: 4.5vmin; background: linear-gradient(#1b2040, #0e1228); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.sl-note-tela {
+  width: 46vmin; aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3vmin;
+  border: 1vmin solid #232a46; border-bottom-width: 1.6vmin; border-radius: 1.6vmin 1.6vmin 0 0;
+  background: radial-gradient(ellipse at 50% 40%, #18245a, #060914 72%); box-shadow: 0 3vmin 8vmin rgba(0, 0, 0, 0.45);
+}
+.sl-note-base { width: 56vmin; height: 2.2vmin; border-radius: 0 0 2.2vmin 2.2vmin; background: linear-gradient(#2b3254, #141830); }
+.sl-note .logo { font-size: 2.8vmin; gap: 1vmin; }
+.sl-note .logo svg { width: 4vmin; height: 4vmin; }
+.sl-campo { width: 78%; padding: 0.8vmin 1.4vmin; border-radius: 1vmin; border: 2px solid var(--linha); background: rgba(0, 0, 0, 0.3); font: 600 2.6vmin 'Inter Variable', sans-serif; }
+.sl-campo-codigo { text-align: center; font: 700 3.6vmin var(--display); letter-spacing: 0.3em; border-color: var(--roxo); }
+.sl-note .btn { font-size: 2.2vmin; padding: 1vmin 2.4vmin; }
+.sl-seta svg { width: 11vmin; fill: var(--ouro); filter: drop-shadow(0 0 2vmin rgba(255, 204, 77, 0.5)); animation: sl-cutuca 1s ease-in-out infinite; }
+@keyframes sl-cutuca { 50% { transform: translateX(1.4vmin); } }
+.sl-legenda-objeto { margin-top: 1.6vmin; color: var(--mut); font-weight: 800; font-size: 2.1vmin; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* roda simulada: legenda curta no canto e capa no centro */
+.sl-legenda {
+  position: absolute; top: 2.4vmin; left: 2.4vmin; z-index: 7; max-width: 32vw; padding: 1.4vmin 2.2vmin; border-radius: 1.8vmin;
+  background: rgba(10, 14, 32, 0.85); border: 1px solid var(--linha); box-shadow: 0 2vmin 5vmin rgba(0, 0, 0, 0.4);
+  font: 800 clamp(18px, 3.8vmin, 46px) / 1.2 var(--display); animation: sl-entra 0.5s 0.2s both;
+}
+.sl-legenda .coracao { width: 0.85em; height: 0.78em; vertical-align: -0.05em; }
+.sl-capa { text-align: center; margin-top: 2vmin; }
+.sl-capa h1 { margin: 0; font: 800 clamp(44px, 11vmin, 130px) / 1 var(--display); letter-spacing: -0.02em; }
+.sl-capa h1 b { color: var(--ouro); }
+.sl-capa p { margin: 1.2vmin 0 0; color: var(--mut); font-size: clamp(16px, 3vmin, 34px); font-weight: 600; white-space: nowrap; }
+
+/* navegação: discreta na TV, aparece ao passar o mouse */
+.sl-nav {
+  /* canto inferior direito: no meio ficaria em cima dos avatares de baixo da roda */
+  position: fixed; right: 1.6vmin; bottom: 1.6vmin; z-index: 60; display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; border-radius: 999px; background: rgba(10, 14, 32, 0.75); border: 1px solid var(--linha); opacity: 0.35; transition: opacity 0.2s;
+}
+.sl-nav:hover, .sl-nav:focus-within { opacity: 1; }
+.sl-nav .btn.icone { width: 34px; height: 34px; font-size: 18px; }
+.sl-pontos { display: flex; gap: 7px; }
+.sl-pontos button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: transform 0.2s; }
+.sl-pontos button.on { background: var(--ouro); transform: scale(1.35); }

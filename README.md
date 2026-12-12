@@ -4,6 +4,7 @@ Jogo de palavras em tempo real para a aula de Informática: a bomba passa de alu
 da área (hardware, redes, sistemas, segurança, programação, suporte…) que contenha as letras sorteadas antes de ela estourar.
 
 - **Professor (TV):** https://fernandobalbino.github.io/tecbomba/#professor
+- **Slides para explicar as regras:** https://fernandobalbino.github.io/tecbomba/slide/ (→ avança, ← volta, F tela cheia)
 - **Alunos:** https://fernandobalbino.github.io/tecbomba/ (nome + código da TV)
 
 ## Na aula
