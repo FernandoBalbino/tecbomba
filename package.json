@@ -1,0 +1,38 @@
+{
+  "name": "tecbomba",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TecBomba: a bomba passa de aluno em aluno e cada um digita uma palavra de informática que tenha as letras da vez. TV do professor + Chromebooks em tempo real.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:server": "node --watch server/index.ts",
+    "dev:web": "vite",
+    "start": "node server/index.ts",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "node scripts/e2e.ts"
+  },
+  "dependencies": {
+    "socket.io": "4.8.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "socket.io-client": "4.8.4",
+    "three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
