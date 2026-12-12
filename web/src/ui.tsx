@@ -95,7 +95,7 @@ export function Final({ estado, meuId, acoes }: { estado: Estado; meuId?: string
         {meuLugar > 0 && <p className="final-eu">Você ficou em {meuLugar}º lugar</p>}
         <div className="final-destaques">
           {maisPalavras && maisPalavras.palavras > 0 && (
-            <div><span>Mais palavras</span><b>{maisPalavras.nome}</b><small>{maisPalavras.palavras} palavras</small></div>
+            <div><span>Mais palavras</span><b>{maisPalavras.nome}</b><small>{maisPalavras.palavras} {maisPalavras.palavras === 1 ? 'palavra' : 'palavras'}</small></div>
           )}
           {maior && <div><span>Maior palavra</span><b>{maior.maior}</b><small>{maior.nome}</small></div>}
           <div><span>Palavras usadas</span><b>{estado.usadas}</b><small>pela turma</small></div>

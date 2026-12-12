@@ -41,9 +41,10 @@ const code = (await tv.getByTestId('codigo').textContent({ timeout: 60_000 }))!.
 passo(`sala ${code}`);
 // Partida curta para o teste: bomba de 6 s e 1 vida (cada estouro elimina).
 await tv.getByRole('radio', { name: '6s' }).click();
-await tv.getByRole('button', { name: 'Menos vidas' }).click();
-await tv.getByRole('button', { name: 'Menos vidas' }).click();
-await tv.getByTestId('vidas').filter({ hasText: '1' }).waitFor();
+for (const v of ['2', '1']) {
+  await tv.getByRole('button', { name: 'Menos vidas' }).click();
+  await tv.getByTestId('vidas').filter({ hasText: v }).waitFor(); // o valor vem do servidor
+}
 
 // ---------- alunos de verdade ----------
 const entrar = async (nome: string) => {
@@ -148,9 +149,12 @@ await print(tv, '07-tv-meio-do-jogo');
 robos.forEach((s) => (s as S & { errar: () => void }).errar());
 humanosErram = true;
 passo('todos passam a deixar a bomba estourar');
-await tv.locator('.troca').waitFor({ timeout: 90_000 });
-await print(tv, '08-tv-troca-silaba');
-passo('sílaba trocou depois de 3 explosões seguidas');
+// Com 1 vida, a troca (3º estouro seguido) só aparece se ainda sobrar gente: precisa de 5+ jogadores.
+if (ROBOS + 2 >= 5) {
+  await tv.locator('.troca').waitFor({ timeout: 90_000 });
+  await print(tv, '08-tv-troca-silaba');
+  passo('sílaba trocou depois de 3 explosões seguidas');
+}
 
 await tv.locator('.final').waitFor({ timeout: 6 * 60_000 });
 await esperar(1200);
