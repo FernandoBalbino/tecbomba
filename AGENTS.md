@@ -12,9 +12,11 @@ Chromebook (1366×768). Textos em português com acentos. Jogo original: mecâni
   mostra 3 exemplos que valiam. Palavra já usada na partida não vale de novo. Sobra um: campeão.
 
 ## Arquitetura (quase tudo no navegador, para gastar pouco do Render)
-- `shared/banco.ts`: o vocabulário (≈2.260 palavras-base de hardware, redes, sistemas, segurança, programação, suporte, internet etc.,
-  tiradas das atividades dos repositórios + termos comuns). Verbos regulares em `VERBOS`, irregulares em `IRREGULARES` com as formas escritas.
-- `shared/palavras.ts`: gera plurais, femininos e conjugações (≈11.400 formas aceitas), `validar`, `criarSilabas` (só sílabas com ≥30
+- `shared/banco.ts`: o vocabulário (≈3.740 palavras-base de hardware, redes, sistemas, segurança, programação, suporte, internet etc.,
+  das atividades dos repositórios + palavras simples de informática). **Só português**: nada de palavras, marcas ou comandos em inglês
+  (o teste confere uma lista); ficam siglas (USB, HD, CPU, HDMI) e verbos aportuguesados (clicar, deletar, escanear).
+  Compostas usam `_` (teclado_mecânico) e valem com ou sem espaço. Verbos regulares em `VERBOS`, irregulares em `IRREGULARES`.
+- `shared/palavras.ts`: gera plurais, femininos e conjugações (≈19.400 formas aceitas), `validar`, `criarSilabas` (só sílabas com ≥30
   palavras de 2 letras ou ≥10 de 3 letras) e `exemplos`. Só o servidor importa este arquivo; o navegador usa `shared/texto.ts`.
 - `server/jogo.ts`: regras sem rede, relógio e sorte injetáveis (`tests/jogo.test.ts`).
 - `server/index.ts`: Socket.IO sem Express (`/health` no `http`). Um único `estado` por sala para todos (juntado por microtask),

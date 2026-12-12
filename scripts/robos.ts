@@ -9,7 +9,7 @@ const [code, qtd = '8', taxa = '0.75'] = process.argv.slice(2);
 if (!/^\d{4}$/.test(code ?? '')) throw new Error('Informe o código da sala: node scripts/robos.ts 1234');
 const SERVER = process.env.SERVER_URL ?? 'http://localhost:3000';
 const ORIGEM = process.env.ORIGEM ?? 'http://localhost:5173';
-const NOMES = ['Bit', 'Byte', 'Pixel', 'Cache', 'Kernel', 'Proxy', 'Cookie', 'Driver', 'Bios', 'Linux', 'Ping', 'Wi-Fi'];
+const NOMES = ['Teclado', 'Monitor', 'Cabo', 'Placa', 'Fonte', 'Memória', 'Roteador', 'Antena', 'Bateria', 'Tela', 'Pente', 'Disco'];
 const banco = criarBanco();
 const usadas = new Set<string>();
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
