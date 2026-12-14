@@ -11,6 +11,8 @@ const TITULOS: Record<string, string> = {
   jogos: 'Jogos', web: 'Web', eletronica: 'Eletrônica', midia: 'Mídia', acoes: 'Ações e tarefas',
   conceitos: 'Conceitos', escritorio: 'Escritório e documentos',
 };
+// Grupos acrescentados depois (mais_hardware...): mesmo título com "(mais)".
+for (const [k, v] of Object.entries({ ...TITULOS })) TITULOS[`mais_${k}`] = `${v} (mais)`;
 const ordem = new Intl.Collator('pt-BR').compare;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
